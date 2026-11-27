@@ -10,8 +10,12 @@ description: |
   connect to Cloudflare Browser Run, the public playground or an existing
   Kitesurf engine.
 
-  This snap contains the terminal client. Cloudflare sign-in uses the
-  desktop keyring, or you can supply an API token and account ID directly.
+  This snap contains the terminal client. To sign in to Cloudflare Browser
+  Run using your desktop keyring, connect:
+
+     sudo snap connect kitesurf:password-manager-service
+
+  You can also supply an API token and account ID directly.
 license: Apache-2.0
 grade: devel
 confinement: strict

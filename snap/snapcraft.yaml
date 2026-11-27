@@ -1,0 +1,58 @@
+name: kitesurf
+base: core26
+version: '0.0.5+git.f2421d8'
+title: Kitesurf
+icon: snap/gui/kitesurf.png
+summary: Browse the web in your terminal
+description: |
+  Kitesurf opens websites in your terminal using Cloudflare's experimental
+  browser engine. It renders pages with Kitty graphics or ANSI text and can
+  connect to Cloudflare Browser Run, the public playground or an existing
+  Kitesurf engine.
+
+  This snap contains the terminal client. Cloudflare sign-in uses the
+  desktop keyring, or you can supply an API token and account ID directly.
+license: Apache-2.0
+grade: devel
+confinement: strict
+website: https://kitesurf.dev
+source-code:
+  - https://github.com/cloudflare/kitesurf
+  - https://github.com/sidalit/kitesurf-snap
+issues:
+  - https://github.com/cloudflare/kitesurf/issues
+  - https://github.com/sidalit/kitesurf-snap/issues
+contact: https://github.com/sidalit/kitesurf-snap/issues
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  kitesurf:
+    command: bin/kitesurf
+    environment:
+      SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+      XDG_CACHE_HOME: $SNAP_USER_COMMON/.cache
+    plugs:
+      - desktop
+      - network
+      - network-bind
+      - password-manager-service
+
+parts:
+  kitesurf:
+    plugin: rust
+    source: https://github.com/cloudflare/kitesurf.git
+    source-commit: f2421d86d55653ff4b67b379c73fec4420e0c371
+    rust-channel: stable
+    rust-ignore-toolchain-file: true
+    rust-path:
+      - packages/kitesurf-cli
+    build-packages:
+      - build-essential
+      - cmake
+      - perl
+    override-build: |
+      craftctl default
+      install -Dm644 LICENSE NOTICE -t "$CRAFT_PART_INSTALL/usr/share/doc/kitesurf"

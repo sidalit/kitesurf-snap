@@ -59,8 +59,8 @@ snapcraft pack
 
 ## Support
 
-- [Snap packaging issues](https://github.com/sidalit/kitesurf-snap/issues)
-- [Upstream issues](https://github.com/cloudflare/kitesurf/issues)
+- **Installation or snap issues:** [open a packaging issue](https://github.com/sidalit/kitesurf-snap/issues).
+- **Application bugs:** [report them upstream](https://github.com/cloudflare/kitesurf/issues).
 
 ## License
 

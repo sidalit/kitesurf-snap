@@ -64,4 +64,4 @@ snapcraft pack
 
 ## License
 
-Snap packaging: [MIT](LICENSE).
+Snap packaging: [MIT](https://github.com/sidalit/kitesurf-snap/blob/main/LICENSE).

@@ -6,16 +6,32 @@ icon: snap/gui/kitesurf.png
 summary: Browse the web in your terminal
 description: |
   Kitesurf opens websites in your terminal using Cloudflare's experimental
-  browser engine. It renders pages with Kitty graphics or ANSI text and can
-  connect to Cloudflare Browser Run, the public playground or an existing
-  Kitesurf engine.
+  browser engine. It renders pages with Kitty graphics or ANSI text.
 
-  This snap contains the terminal client. To sign in to Cloudflare Browser
-  Run using your desktop keyring, connect:
+  **Requirements**
+
+  The browser engine runs elsewhere: in Cloudflare Browser Run, which needs a
+  Cloudflare account, in the public playground or in an existing Kitesurf
+  engine.
+
+  **Getting started**
+
+  Try the public playground:
+
+     kitesurf --playground https://example.com/
+
+  For Cloudflare Browser Run, connect your desktop keyring as shown below,
+  then sign in:
+
+     kitesurf login
+
+  **Access**
+
+  To keep your Cloudflare sign-in in the desktop keyring, run:
 
      sudo snap connect kitesurf:password-manager-service
 
-  You can also supply an API token and account ID directly.
+  Without a keyring, set CLOUDFLARE_ACCOUNT_ID and KITESURF_API_TOKEN instead.
 license: Apache-2.0
 grade: devel
 confinement: strict
